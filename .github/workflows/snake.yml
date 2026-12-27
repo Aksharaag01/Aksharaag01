@@ -20,6 +20,39 @@ jobs:
           outputs: |
             dist/snake.svg
             dist/snake-dark.svg?palette=github-dark
+      - name: Draw contribution graph
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          user = os.environ["GH_USER"]
+          query = "query($u:String!){user(login:$u){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}"
+          req = urllib.request.Request("https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"u": user}}).encode(),
+              headers={"Authorization": "bearer " + os.environ["GH_TOKEN"]})
+          data = json.load(urllib.request.urlopen(req))
+          weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+          days = [d for w in weeks for d in w["contributionDays"]][-31:]
+          top = max([d["contributionCount"] for d in days] + [4])
+          pts = [(60 + i * 880 / max(len(days) - 1, 1), 250 - d["contributionCount"] * 180 / top) for i, d in enumerate(days)]
+          line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+          out = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" font-family="Helvetica,Arial,sans-serif">',
+                 '<style>.l{stroke-dasharray:4000;animation:d 3s ease-out}@keyframes d{from{stroke-dashoffset:4000}}</style>',
+                 '<rect width="1000" height="300" rx="14" fill="#1a1b27"/>',
+                 '<text x="500" y="36" fill="#70a5fd" font-size="20" text-anchor="middle">My contributions, last 31 days</text>']
+          for k in range(5):
+              y = 250 - k * 45
+              out.append(f'<line x1="60" x2="940" y1="{y}" y2="{y}" stroke="#ffffff22"/><text x="48" y="{y + 4}" fill="#9aa5ce" font-size="12" text-anchor="end">{top * k / 4:g}</text>')
+          out.append(f'<polygon points="60,250 {line} {pts[-1][0]:.1f},250" fill="#bf91f3" opacity=".2"/>')
+          out.append(f'<polyline class="l" points="{line}" fill="none" stroke="#bf91f3" stroke-width="3"/>')
+          for (x, y), d in zip(pts, days):
+              out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="#38bdae"/><text x="{x:.1f}" y="272" fill="#9aa5ce" font-size="11" text-anchor="middle">{int(d["date"][-2:])}</text>')
+          os.makedirs("dist", exist_ok=True)
+          open("dist/graph.svg", "w").write("".join(out) + "</svg>")
+          PY
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
