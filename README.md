@@ -59,7 +59,7 @@ flowchart LR
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=Aksharaag01&theme=tokyonight&hide_border=true" alt="GitHub streak"/>
   <br/><br/>
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Aksharaag01&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Contribution graph"/>
+ <img src="https://raw.githubusercontent.com/Aksharaag01/Aksharaag01/output/graph.svg" width="100%" alt="Contribution graph"/>
 </div>
 
 ## 🐍 Watch my contributions get eaten
