@@ -53,12 +53,6 @@ flowchart LR
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00c9ff,50:6c63ff,100:ff6ec7&height=3" width="100%" alt=""/>
 
-## 🚀 Featured Project
-
-**[Vaanyavtar AI](https://github.com/Aksharaag01/Vanyaavtar)**: a Chrome extension prototype that captions browser audio and animates a 3D avatar with demo motions, working towards Indian Sign Language accessibility.
-*(The motions are not yet verified ISL.)*
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00c9ff,50:6c63ff,100:ff6ec7&height=3" width="100%" alt=""/>
 
 ## 📊 GitHub Activity
 
